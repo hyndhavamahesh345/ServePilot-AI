@@ -97,6 +97,63 @@ export default function DashboardPage() {
         </div>
       </FadeUp>
 
+      {/* 4-Step Guided Flow */}
+      <FadeUp delay={0.03} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Link
+          href="/invoices/new"
+          className="group rounded-xl border border-[#111318]/10 bg-white px-4 py-3.5 transition-colors hover:border-[#0F766E]"
+        >
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#0F766E]">
+            <span>STEP 01</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </div>
+          <p className="mt-1 text-xs font-semibold text-[#111318]">Upload supplier invoice</p>
+          <p className="mt-0.5 text-[11px] text-[#787c87]">PDF or photo → AI extracts lines</p>
+        </Link>
+
+        <Link
+          href="/approvals"
+          className="group rounded-xl border border-[#111318]/10 bg-white px-4 py-3.5 transition-colors hover:border-[#0F766E]"
+        >
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#0F766E]">
+            <span>STEP 02</span>
+            <span className="font-semibold text-amber-700">
+              {kpis.pendingApprovalsCount} pending
+            </span>
+          </div>
+          <p className="mt-1 text-xs font-semibold text-[#111318]">Approve &amp; verify receipt</p>
+          <p className="mt-0.5 text-[11px] text-[#787c87]">Review price spikes &amp; qty received</p>
+        </Link>
+
+        <Link
+          href="/inventory"
+          className="group rounded-xl border border-[#111318]/10 bg-white px-4 py-3.5 transition-colors hover:border-[#0F766E]"
+        >
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#0F766E]">
+            <span>STEP 03</span>
+            <span className="font-semibold text-[#111318]">
+              {kpis.totalInventoryItems} SKUs
+            </span>
+          </div>
+          <p className="mt-1 text-xs font-semibold text-[#111318]">Inventory updates</p>
+          <p className="mt-0.5 text-[11px] text-[#787c87]">Stock changes only after verification</p>
+        </Link>
+
+        <Link
+          href="/purchase-orders"
+          className="group rounded-xl border border-[#111318]/10 bg-white px-4 py-3.5 transition-colors hover:border-[#0F766E]"
+        >
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#0F766E]">
+            <span>STEP 04</span>
+            <span className="font-semibold text-red-700">
+              {kpis.lowStockCount} low stock
+            </span>
+          </div>
+          <p className="mt-1 text-xs font-semibold text-[#111318]">Approve draft POs</p>
+          <p className="mt-0.5 text-[11px] text-[#787c87]">Auto-calculated replenishment drafts</p>
+        </Link>
+      </FadeUp>
+
       {/* Stat Strip */}
       <FadeUp delay={0.05} className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <DashboardCard

@@ -117,10 +117,17 @@ export function ExtractionResult({ invoice, lines = [], goodsReceipt, onVerified
                 </Button>
               </Link>
             ) : goodsReceipt?.status === 'verified' ? (
-              <Badge variant="success" className="py-1 px-3">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                Goods Receipt Verified
-              </Badge>
+              <div className="flex items-center gap-2">
+                <Badge variant="success" className="py-1 px-3">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  Goods Receipt Verified
+                </Badge>
+                <Link href="/inventory">
+                  <Button variant="outline" size="sm">
+                    View Inventory
+                  </Button>
+                </Link>
+              </div>
             ) : (
               <Button
                 size="sm"

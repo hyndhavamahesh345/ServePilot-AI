@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Menu, Upload, LogOut, Bell } from 'lucide-react';
+import { Menu, LogOut, Bell } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { useRestaurant } from '@/hooks/useRestaurant';
@@ -62,14 +62,6 @@ export function Topbar({ onMenuClick }) {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
-        <Link href="/invoices/new">
-          <Button size="sm" className="gap-1.5">
-            <Upload className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span className="hidden sm:inline">Upload invoice</span>
-            <span className="sm:hidden">Upload</span>
-          </Button>
-        </Link>
-
         <Link
           href="/approvals"
           className="rounded-lg p-2 text-[#575b66] hover:bg-[#111318]/5 hover:text-[#111318] transition-colors"

@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Package, Plus, Search } from 'lucide-react';
+import Link from 'next/link';
+import { Package, Plus, Search, ShoppingCart } from 'lucide-react';
 import { toast } from 'sonner';
 import { useRestaurant } from '@/hooks/useRestaurant';
 import { InventoryTable } from '@/components/inventory/InventoryTable';
@@ -179,10 +180,20 @@ export default function InventoryPage() {
             Track ingredient stock levels, thresholds, and verified stock movements
           </p>
         </div>
-        <Button onClick={openAdd}>
-          <Plus className="h-4 w-4" />
-          Add Ingredient
-        </Button>
+        <div className="flex items-center gap-2">
+          {items.some((i) => Number(i.available_quantity) <= Number(i.minimum_stock)) && (
+            <Link href="/purchase-orders">
+              <Button variant="outline">
+                <ShoppingCart className="h-4 w-4" />
+                Draft Restock POs
+              </Button>
+            </Link>
+          )}
+          <Button onClick={openAdd}>
+            <Plus className="h-4 w-4" />
+            Add Ingredient
+          </Button>
+        </div>
       </div>
 
       <Card>

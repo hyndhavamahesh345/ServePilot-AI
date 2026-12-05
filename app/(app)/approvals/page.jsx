@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { CheckSquare } from 'lucide-react';
+import Link from 'next/link';
+import { CheckSquare, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useRestaurant } from '@/hooks/useRestaurant';
 import { ApprovalCard } from '@/components/approvals/ApprovalCard';
@@ -110,6 +111,16 @@ export default function ApprovalsPage() {
           icon={CheckSquare}
           title={`No ${statusFilter || ''} approvals`}
           description="Flagged invoice line items will appear here for manager verification."
+          action={
+            statusFilter === 'pending' ? (
+              <Link href="/inventory">
+                <Button size="sm" variant="outline">
+                  View Inventory
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+              </Link>
+            ) : null
+          }
         />
       ) : (
         <div className="space-y-4">
